@@ -31,6 +31,7 @@
 
     ../../modules/services/bluetooth.nix
     ../../modules/services/misc.nix
+    ../../modules/services/printer.nix
 
   ];
 
