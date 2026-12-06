@@ -27,7 +27,7 @@
 
     # AMD monitoring
     radeontop
-    nvtopPackages.amd
+    nvtop
     rocmPackages.rocm-smi
   ];
 }
