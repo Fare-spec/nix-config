@@ -2,7 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    asciiquarium
+    asciiquarium-transparent
     bb
     cbonsai
     cmatrix
