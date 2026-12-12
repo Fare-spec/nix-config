@@ -26,6 +26,7 @@ in
     servo
     orca-slicer
     ollama
+    chatgpt
   ];
   xdg.desktopEntries.signal = {
     name = "Signal";
