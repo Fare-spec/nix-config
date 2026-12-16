@@ -28,6 +28,7 @@
         modules-right = [
           "pulseaudio"
           "network"
+          "bluetooth"
           "backlight"
           "battery"
           "power-profiles-daemon"
@@ -77,6 +78,15 @@
           format-ethernet = "󰈀";
           format-disconnected = "󰤭";
           tooltip-format = "{ifname}\n{ipaddr}";
+          on-click = "${pkgs.kitty}/bin/kitty -e ${pkgs.networkmanager}/bin/nmtui";
+        };
+
+        bluetooth = {
+          format = "󰂯";
+          format-disabled = "󰂲";
+          format-connected = "󰂱 {num_connections}";
+          tooltip-format = "Bluetooth: {status}";
+          on-click = "${pkgs.blueman}/bin/blueman-manager";
         };
 
         backlight = {
@@ -90,12 +100,12 @@
             critical = 15;
             very_critical = 5;
             cooked = 2;
-            events = {
-              on-discharging-warning = "${pkgs.libnotify}/bin/notify-send -u normal 'Low battery' 'Battery is at or below 30%.'";
-              on-discharging-critical = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 15%.'";
-              on-discharging-very_critical = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 5%.'";
-              on-discharging-cooked = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 5%.'";
-            };
+          };
+          events = {
+            on-discharging-warning = "${pkgs.libnotify}/bin/notify-send -u normal 'Low battery' 'Battery is at or below 30%.'";
+            on-discharging-critical = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 15%.'";
+            on-discharging-very_critical = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 5%.'";
+            on-discharging-cooked = "${pkgs.libnotify}/bin/notify-send -u critical 'Battery critical' 'Battery is at or below 2%.'";
           };
 
           format = "{icon} {capacity}%";
@@ -185,6 +195,7 @@
 
       #pulseaudio,
       #network,
+      #bluetooth,
       #backlight,
       #battery,
       #power-profiles-daemon,

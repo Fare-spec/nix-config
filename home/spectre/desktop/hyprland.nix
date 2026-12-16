@@ -322,6 +322,14 @@ in
       };
 
       bind = [
+        # Lock on lid close.
+        {
+          _args = [
+            "switch:on:Lid Switch"
+            (lua ''hl.dsp.exec_cmd("${pkgs.systemd}/bin/loginctl lock-session")'')
+          ];
+        }
+
         # SUPER + Enter -> terminal
         {
           _args = [

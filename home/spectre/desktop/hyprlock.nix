@@ -34,6 +34,15 @@ in
     randomHyprlock
   ];
 
+  services.hypridle = {
+    enable = true;
+    settings.general = {
+      lock_cmd = "${pkgs.procps}/bin/pidof hyprlock || ${randomHyprlock}/bin/hyprlock-random";
+      before_sleep_cmd = "${pkgs.systemd}/bin/loginctl lock-session";
+      inhibit_sleep = 3;
+    };
+  };
+
   programs.hyprlock = {
     enable = true;
 
