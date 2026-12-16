@@ -308,12 +308,33 @@ in
         }
       ];
 
+      workspace_rule = {
+        workspace = "special:terminal";
+        on_created_empty = "kitty --class scratchpad-terminal";
+      };
+
+      window_rule = {
+        name = "scratchpad-terminal";
+        match.class = "^scratchpad-terminal$";
+        float = true;
+        size = "80% 70%";
+        center = true;
+      };
+
       bind = [
         # SUPER + Enter -> terminal
         {
           _args = [
             (lua ''mainMod .. " + Return"'')
             (lua "hl.dsp.exec_cmd(terminal)")
+          ];
+        }
+
+        # SUPER + Backspace -> show or hide the scratchpad terminal
+        {
+          _args = [
+            (lua ''mainMod .. " + BackSpace"'')
+            (lua ''hl.dsp.workspace.toggle_special("terminal")'')
           ];
         }
 

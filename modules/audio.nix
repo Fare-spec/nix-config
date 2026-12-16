@@ -15,4 +15,11 @@
 
     pulse.enable = true;
   };
+
+  services.pipewire.wireplumber.extraConfig."99-bluetooth-codecs" = {
+    "monitor.bluez.properties" = {
+      "bluez5.enable-msbc" = true;
+      "bluez5.hfphsp-backend" = "native";
+    };
+  };
 }
