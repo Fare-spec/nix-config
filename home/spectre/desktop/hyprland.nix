@@ -308,9 +308,19 @@ in
         }
       ];
 
-      workspace_rule = {
-        workspace = "special:terminal";
-        on_created_empty = "kitty --class scratchpad-terminal";
+      on = {
+        _args = [
+          "workspace.created"
+          (lua ''
+            function(workspace)
+              if workspace.addressable_name == "special:terminal" and workspace.is_empty then
+                hl.exec_cmd("kitty --class scratchpad-terminal", {
+                  workspace = "special:terminal silent",
+                })
+              end
+            end
+          '')
+        ];
       };
 
       window_rule = {
